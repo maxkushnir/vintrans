@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Володимир — Евакуатор та кран-маніпулятор | Калинівка, Вінниця, М-21 (24/7)</title>
+  <meta name="description" content="Власний автопарк Володимира: евакуатор MB Sprinter, маніпулятор-евакуатор MB Atego, маніпулятор Renault Magnum до 12 тонн. Подача від 30 хв. Калинівка, Вінниця, область." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --surface-glass: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-dark: #d97706;
+      --green: #22c55e;
+      --viber: #7c5dfa;
+      --telegram: #2aabee;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(245, 158, 11, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(56, 189, 248, 0.08), transparent 60%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: #070b14;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+      50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.0); }
+    }
+
+    .header-phone {
+      background: linear-gradient(135deg, var(--amber-light), var(--amber));
+      color: #070b14;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .header-phone:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.38);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-light), var(--amber));
+      color: #070b14;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-viber {
+      background: rgba(124, 93, 250, 0.16);
+      border-color: rgba(124, 93, 250, 0.45);
+      color: #e9e3ff;
+    }
+
+    .btn-viber:hover {
+      background: var(--viber);
+      color: #fff;
+    }
+
+    .btn-telegram {
+      background: rgba(42, 171, 238, 0.14);
+      border-color: rgba(42, 171, 238, 0.45);
+      color: #d8f2ff;
+    }
+
+    .btn-telegram:hover {
+      background: var(--telegram);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--border-strong);
+      color: var(--amber-light);
+    }
+
+    .hero-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick Contact Side Card */
+    .dispatch-card {
+      background: linear-gradient(180deg, rgba(22, 32, 54, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .dispatch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dispatch-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .dispatch-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .dispatch-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dispatch-phone-big {
+      display: block;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber-light);
+      transition: background 0.2s;
+    }
+
+    .dispatch-phone-big:hover {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-light);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 640px;
+      font-size: 1rem;
+    }
+
+    /* Fleet Cards */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .fleet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .fleet-media {
+      position: relative;
+      height: 205px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fleet-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .fleet-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .fleet-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .fleet-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .spec-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .spec-list li::before {
+      content: "▸";
+      color: var(--amber-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .fleet-footer {
+      margin-top: auto;
+    }
+
+    /* Calculator / Form Section */
+    .calc-panel {
+      background: linear-gradient(135deg, #162036 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-panel h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .calc-panel p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .direct-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--amber-light);
+      font-size: 1rem;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(7, 11, 20, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    .form-status {
+      display: none;
+      font-size: 0.9rem;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Bento Trust Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .bento-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .bento-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bento-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .coverage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coverage-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--amber-light);
+      margin-right: 4px;
+    }
+
+    .city-chip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 100px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    /* Mobile Sticky Action Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      gap: 8px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-panel {
+        grid-template-columns: 1fr;
+      }
+      .fleet-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .live-pill {
+        display: none;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+      .calc-panel {
+        padding: 26px 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-group .btn {
+        width: 100%;
+      }
+      .header-phone {
+        font-size: 0.84rem;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">🚛</span>
+        <span>
+          Володимир • Автопарк 24/7
+          <span class="brand-sub">Калинівка • Вінниця • М-21</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <span class="live-pill"><span class="live-dot"></span>На зв'язку зараз</span>
+        <a href="tel:+380673114322" class="header-phone">+38 (067) 311-43-22</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">⚡ Власна техніка без посередників • 24/7</div>
+        <h1>Евакуатор та <span class="accent">кран-маніпулятор</span> у Вінниці та Калинівці</h1>
+        <p class="hero-lead">
+          Швидка евакуація авто та вантажів, перевезення до 12 тонн, акуратне навантаження й розвантаження маніпулятором. Працюємо напряму — подача від 30 хвилин.
+        </p>
+
+        <div class="cta-group">
+          <a href="tel:+380673114322" class="btn btn-primary">📞 Подзвонити Володимиру</a>
+          <a href="viber://chat?number=%2B380673114322" class="btn btn-viber">Viber</a>
+          <a href="https://t.me/+380673114322" target="_blank" rel="noopener" class="btn btn-telegram">Telegram</a>
+        </div>
+        <div class="hero-hint">
+          Надішліть фото авто або вантажу у Viber / Telegram — швидко назвемо точну ціну.
+        </div>
+      </div>
+
+      <!-- Dispatch Side Card -->
+      <aside class="dispatch-card" aria-label="Швидкий контакт">
+        <div class="dispatch-header">
+          <div>
+            <div class="dispatch-name">Володимир</div>
+            <div class="dispatch-role">Власник автопарку • Без диспетчерів</div>
+          </div>
+          <span class="live-pill" style="display:inline-flex;">24/7</span>
+        </div>
+
+        <div class="dispatch-stats">
+          <div class="stat-box">
+            <div class="stat-val">3 авто</div>
+            <div class="stat-lbl">під будь-який вантаж</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">до 12 т</div>
+            <div class="stat-lbl">вантажопідйомність</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">від 30 хв</div>
+            <div class="stat-lbl">подача по маршруту</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">М-21 / М-30</div>
+            <div class="stat-lbl">місто, траса, область</div>
+          </div>
+        </div>
+
+        <a href="tel:+380673114322" class="dispatch-phone-big">+38 (067) 311-43-22</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section id="fleet">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Автопарк</div>
+        <h2 class="section-title">Підберемо точну машину під ваше завдання</h2>
+        <p class="section-subtitle">
+          Жодної переплати за зайвий тоннаж — три спеціалізовані авто готові до виїзду.
+        </p>
+      </div>
+
+      <div class="fleet-grid">
+        <!-- Truck 1 -->
+        <article class="fleet-card">
+          <div class="fleet-media">
+            <span class="fleet-badge">Евакуатор</span>
+            <!-- Додайте реальне фото поруч із файлом та розкоментуйте:
+            <img src="sprinter.jpg" alt="Евакуатор Mercedes-Benz Sprinter" />
+            -->
+            Фото Mercedes-Benz Sprinter<br />(замініть на sprinter.jpg)
+          </div>
+          <div class="fleet-body">
+            <h3>Mercedes-Benz Sprinter</h3>
+            <ul class="spec-list">
+              <li>Легкові авто, кросовери, джипи, буси, мототехніка</li>
+              <li>Швидка та економна подача по місту й трасі</li>
+              <li>Надійна фіксація, акуратне завантаження 24/7</li>
+            </ul>
+            <div class="fleet-footer">
+              <a href="tel:+380673114322" class="btn btn-outline">Викликати евакуатор</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Truck 2 -->
+        <article class="fleet-card">
+          <div class="fleet-media">
+            <span class="fleet-badge">Маніпулятор + Евакуатор</span>
+            <!-- Додайте реальне фото поруч із файлом та розкоментуйте:
+            <img src="atego.jpg" alt="Маніпулятор-евакуатор Mercedes-Benz Atego" />
+            -->
+            Фото Mercedes-Benz Atego<br />(замініть на atego.jpg)
+          </div>
+          <div class="fleet-body">
+            <h3>Mercedes-Benz Atego</h3>
+            <ul class="spec-list">
+              <li>Авто після ДТП або з заблокованими колесами</li>
+              <li>Спецтехніка, міні-трактори, генератори, МАФи, піддони</li>
+              <li>Завантаження краном із кювету чи вузького двору</li>
+            </ul>
+            <div class="fleet-footer">
+              <a href="tel:+380673114322" class="btn btn-outline">Замовити Atego</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Truck 3 -->
+        <article class="fleet-card">
+          <div class="fleet-media">
+            <span class="fleet-badge">До 12 тонн</span>
+            <!-- Додайте реальне фото поруч із файлом та розкоментуйте:
+            <img src="magnum.jpg" alt="Маніпулятор Renault Magnum до 12 тонн" />
+            -->
+            Фото Renault Magnum<br />(замініть на magnum.jpg)
+          </div>
+          <div class="fleet-body">
+            <h3>Renault Magnum (Маніпулятор)</h3>
+            <ul class="spec-list">
+              <li>Газоблок, цегла, тротуарна плитка, арматура, ЗБВ</li>
+              <li>Контейнери та важке промислове обладнання</li>
+              <li>Самі вантажимо й розвантажуємо — вигідніше за окремий кран</li>
+            </ul>
+            <div class="fleet-footer">
+              <a href="tel:+380673114322" class="btn btn-outline">Замовити маніпулятор</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Calc Form -->
+  <section id="calc">
+    <div class="container">
+      <div class="calc-panel">
+        <div>
+          <div class="eyebrow">Швидкий розрахунок</div>
+          <h2>Дізнайтесь вартість за 2 хвилини</h2>
+          <p>
+            Залиште номер — Володимир передзвонить, підбере потрібну машину та одразу назве точну ціну.
+          </p>
+          <a href="tel:+380673114322" class="direct-line">📞 Або телефонуйте напряму: +38 (067) 311-43-22</a>
+        </div>
+
+        <form id="leadForm">
+          <div>
+            <label for="cargo">Що потрібно перевезти?</label>
+            <select id="cargo" name="cargo">
+              <option value="Легкове авто / кросовер">Легкове авто / кросовер</option>
+              <option value="Бус, спецтехніка або авто після ДТП">Бус, спецтехніка або авто після ДТП</option>
+              <option value="Будматеріали / вантаж до 12 т">Будматеріали / вантаж до 12 т</option>
+              <option value="Інше">Інше (потрібна консультація)</option>
+            </select>
+          </div>
+          <div>
+            <label for="route">Звідки → Куди (необов'язково)</label>
+            <input type="text" id="route" name="route" placeholder="Наприклад: Калинівка → Вінниця" />
+          </div>
+          <div>
+            <label for="phone">Ваш номер телефону *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+380 XX XXX XX XX" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Дізнатися ціну</button>
+          <div class="form-status" id="formStatus">
+            Дякуємо! Для термінового виклику зателефонуйте Володимиру: +38 (067) 311-43-22.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust & Coverage -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Переваги</div>
+        <h2 class="section-title">Чому звертаються до нас</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">🚛</div>
+          <h3>Без посередників</h3>
+          <p>Власний автопарк — ви говорите напряму з Володимиром.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">⏰</div>
+          <h3>Цілодобово 24/7</h3>
+          <p>Виїжджаємо вночі, у вихідні та святкові дні.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🔒</div>
+          <h3>Акуратна погрузка</h3>
+          <p>Дбайлива робота краном і надійна фіксація ременями.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">💳</div>
+          <h3>Зручна оплата</h3>
+          <p>Готівковий та безготівковий розрахунок.</p>
+        </div>
+      </div>
+
+      <div class="coverage-card">
+        <span class="coverage-label">Райони роботи:</span>
+        <span class="city-chip">Вінниця</span>
+        <span class="city-chip">Калинівка</span>
+        <span class="city-chip">Стрижавка</span>
+        <span class="city-chip">Якушинці</span>
+        <span class="city-chip">Козятин</span>
+        <span class="city-chip">Хмільник</span>
+        <span class="city-chip">Немирів</span>
+        <span class="city-chip">Траса М-21 / М-30</span>
+        <span class="city-chip">Вся область та Україна</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      Володимир • Евакуатор та кран-маніпулятор • Калинівка, Вінниця •
+      <a href="tel:+380673114322">+38 (067) 311-43-22</a>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar">
+    <a href="tel:+380673114322" style="background: #f59e0b; color: #070b14;">📞 Подзвонити</a>
+    <a href="viber://chat?number=%2B380673114322" style="background: #7c5dfa; color: #fff;">Viber</a>
+    <a href="https://t.me/+380673114322" style="background: #2aabee; color: #fff;">Telegram</a>
+  </div>
+
+  <script>
+    // TODO: Підключіть Telegram-бота / Formspree / Web3Forms для отримання заявок із форми
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
