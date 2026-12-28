@@ -962,12 +962,45 @@
     <a href="https://t.me/+380683114322" style="background: #2aabee; color: #fff;">Telegram</a>
   </div>
 
-  <script>
-    // TODO: Підключіть Telegram-бота / Formspree / Web3Forms для отримання заявок із форми
-    document.getElementById('leadForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('formStatus').style.display = 'block';
-    });
-  </script>
+<script>
+  const form = document.getElementById('leadForm');
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Надсилаємо...';
+
+    const formData = new FormData(form);
+    formData.append('access_key', 'd3cf28c4-52c4-4569-bc51-af9f82fbffce');
+    formData.append('subject', 'Нова заявка з vintrans.zapto.org');
+    formData.append('from_name', 'Vintrans Сайт');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        statusEl.style.display = 'block';
+        statusEl.style.color = '#86efac';
+        statusEl.textContent = 'Дякуємо! Заявку прийнято — Володимир незабаром передзвонить.';
+        form.reset();
+      } else {
+        throw new Error(result.message || 'Помилка відправки');
+      }
+    } catch (err) {
+      statusEl.style.display = 'block';
+      statusEl.style.color = '#fca5a5';
+      statusEl.textContent = 'Не вдалося надіслати. Зателефонуйте, будь ласка: +38 (068) 311-43-22';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Дізнатися ціну';
+    }
+  });
+</script>d3cf28c4-52c4-4569-bc51-af9f82fbffce
 </body>
 </html>
